@@ -21,7 +21,7 @@ instrument_name=mic
 intrument_tz=UTC
 
 DT=$(echo ${file_to_process}|sed 's|soundscape_quality_.*_\(.*\)-\(.*\)-\(.*\)_\(.*\)-\(..\)-\(..\).csv|\3-\1-\2T\4:\5:\6Z|')
-TS=$(date  -d "$DT" +%s)"000000000"
+TS=$(date  -d "$DT" +%s 2>/dev/null)"000000000" || exit 0
 
 echo -n "${DT}"
 
@@ -37,7 +37,7 @@ cat ${file_to_process} | gawk -v dt="$DT" -v ts="$TS" -v stn="$station_name" -v 
         }
     }
     END {
-    	stnlp = stn
+        stnlp = stn
         gsub(/ /, "\\ ", stnlp)
         if (count > 0)
             printf "%s,%s,%.1f,%d\n", dt, stn, sum / count, count
